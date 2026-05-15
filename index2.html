@@ -1,0 +1,2879 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alora — Indian Wear on Rent · Varanasi</title>
+    <meta
+      name="description"
+      content="Varanasi's most-loved Indian wear rental boutique. Bridal lehengas, sarees, sherwanis & more — perfectly fitted, dry-cleaned, at a fraction of the price."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Cormorant:ital,wght@1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ─── TOKENS ─────────────────────────────── */
+      :root {
+        --bg: #0c0807;
+        --bg2: #140c09;
+        --panel: #1b110e;
+        --panel2: #221612;
+        --gold: #c8922a;
+        --gold2: #e8b84b;
+        --gold3: #9c6e1d;
+        --cream: #f5ecd7;
+        --ivory: #fdf8f0;
+        --maroon: #7a1620;
+        --maroon2: #5a0f18;
+        --ink: #0c0807;
+        --txt: #ede0cc;
+        --muted: #897460;
+        --muted2: #5c4d3f;
+        --line: rgba(200, 146, 42, 0.16);
+        --line2: rgba(200, 146, 42, 0.08);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        background: var(--bg);
+        color: var(--txt);
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+        font-feature-settings: "ss01", "kern";
+      }
+      ::selection {
+        background: var(--gold);
+        color: var(--ink);
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--gold);
+        border-radius: 99px;
+      }
+      img {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: inherit;
+      }
+
+      /* ─── UTIL ────────────────────────────────── */
+      .serif {
+        font-family: "Spectral", serif;
+      }
+      .ital {
+        font-family: "Cormorant", serif;
+        font-style: italic;
+        font-weight: 500;
+      }
+
+      /* ─── NAV ─────────────────────────────────── */
+      nav {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 100;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        padding: 0 5%;
+        background: rgba(12, 8, 7, 0.72);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--line);
+        transition:
+          background 0.3s,
+          height 0.3s;
+      }
+      nav.scrolled {
+        height: 60px;
+        background: rgba(12, 8, 7, 0.92);
+      }
+      .nav-in {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 1320px;
+        margin: 0 auto;
+      }
+      .logo {
+        font-family: "Spectral", serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        color: var(--gold);
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .logo::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+        display: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.4rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        transition: color 0.2s;
+        position: relative;
+        padding: 0.4rem 0;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 1px;
+        width: 0;
+        background: var(--gold);
+        transition: width 0.3s ease;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+      .nav-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--gold);
+        color: var(--ink);
+        padding: 0.6rem 1.5rem;
+        border-radius: 1px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transition:
+          background 0.2s,
+          transform 0.15s,
+          box-shadow 0.2s;
+      }
+      .nav-btn:hover {
+        background: var(--gold2);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(200, 146, 42, 0.25);
+      }
+
+      /* ─── TICKER ──────────────────────────────── */
+      .ticker {
+        background: var(--maroon);
+        padding: 0.65rem 0;
+        margin-top: 72px;
+        overflow: hidden;
+        white-space: nowrap;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+        position: relative;
+      }
+      .ticker::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 0%,
+          rgba(0, 0, 0, 0.2) 100%
+        );
+        pointer-events: none;
+      }
+      .ticker-inner {
+        display: inline-flex;
+        animation: ticker 32s linear infinite;
+      }
+      .ticker-text {
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.92);
+        padding: 0 3rem;
+      }
+      .ticker-dot {
+        color: var(--gold2);
+      }
+      @keyframes ticker {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ─── HERO ────────────────────────────────── */
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        position: relative;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 30%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(200, 146, 42, 0.06) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+      .hero-l {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 8% 6% 10% 8%;
+        position: relative;
+        z-index: 3;
+      }
+      .hero-sub-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 2.4rem;
+      }
+      .hero-sub-tag::before {
+        content: "";
+        width: 36px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .hero-h1 {
+        font-family: "Spectral", serif;
+        font-size: clamp(2.8rem, 5.4vw, 5.6rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.025em;
+        color: var(--cream);
+      }
+      .hero-h1 .italic {
+        font-family: "Cormorant", serif;
+        font-style: italic;
+        font-weight: 500;
+        color: var(--gold);
+        letter-spacing: -0.01em;
+      }
+      .hero-rule {
+        width: 64px;
+        height: 1.5px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+        margin: 2.4rem 0;
+      }
+      .hero-p {
+        font-size: 1rem;
+        font-weight: 300;
+        line-height: 1.85;
+        color: rgba(237, 224, 204, 0.7);
+        max-width: 420px;
+        margin-bottom: 3rem;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .btn-gold {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: var(--gold);
+        color: var(--ink);
+        padding: 0.95rem 2.2rem;
+        border-radius: 1px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transition: all 0.25s;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-gold::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          120deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transform: translateX(-100%);
+        transition: transform 0.6s;
+      }
+      .btn-gold:hover {
+        background: var(--gold2);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(200, 146, 42, 0.32);
+      }
+      .btn-gold:hover::before {
+        transform: translateX(100%);
+      }
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        border: 1px solid rgba(200, 146, 42, 0.4);
+        color: var(--gold);
+        padding: 0.95rem 2.2rem;
+        border-radius: 1px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transition: all 0.25s;
+      }
+      .btn-outline:hover {
+        border-color: var(--gold);
+        background: rgba(200, 146, 42, 0.08);
+        transform: translateY(-2px);
+      }
+
+      /* hero stats */
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 4rem;
+        border-top: 1px solid var(--line);
+        padding-top: 2.6rem;
+        gap: 1rem;
+      }
+      .hstat-n {
+        font-family: "Spectral", serif;
+        font-size: 2.1rem;
+        font-weight: 700;
+        color: var(--cream);
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .hstat-n span {
+        color: var(--gold);
+        font-weight: 300;
+        font-size: 1.4rem;
+        margin-left: 2px;
+      }
+      .hstat-l {
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 0.45rem;
+      }
+
+      /* hero right */
+      .hero-r {
+        position: relative;
+        overflow: hidden;
+        background: var(--panel);
+      }
+      .hero-r-img {
+        height: 100%;
+        width: 100%;
+      }
+      .hero-r-img img {
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.86) contrast(1.1) saturate(1.05);
+      }
+      .hero-r::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(12, 8, 7, 0.55) 0%,
+          transparent 50%,
+          rgba(12, 8, 7, 0.3) 100%
+        );
+      }
+      /* decorative letter */
+      .hero-letter {
+        position: absolute;
+        bottom: -80px;
+        right: -30px;
+        z-index: 3;
+        font-family: "Spectral", serif;
+        font-size: 32vmin;
+        font-weight: 800;
+        color: rgba(200, 146, 42, 0.04);
+        pointer-events: none;
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+      }
+      /* floating card */
+      .hero-tag-card {
+        position: absolute;
+        bottom: 3rem;
+        left: 3rem;
+        z-index: 5;
+        background: rgba(12, 8, 7, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        padding: 1.3rem 1.7rem;
+        border-radius: 2px;
+        max-width: 300px;
+      }
+      .htc-top {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.45rem;
+      }
+      .htc-top::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+      .htc-bot {
+        font-family: "Spectral", serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--cream);
+        line-height: 1.3;
+      }
+
+      /* corner mark on hero image */
+      .hero-corner {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .hero-corner-line {
+        width: 30px;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      /* ─── BRAND BAND (logos / awards) ────────── */
+      .brand-band {
+        background: var(--bg);
+        padding: 2.4rem 6%;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand-band-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3rem;
+        flex-wrap: wrap;
+      }
+      .bb-label {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .bb-items {
+        display: flex;
+        gap: 3rem;
+        flex-wrap: wrap;
+        align-items: center;
+        flex: 1;
+        justify-content: flex-end;
+      }
+      .bb-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: "Spectral", serif;
+        font-size: 1rem;
+        font-weight: 600;
+        color: rgba(237, 224, 204, 0.55);
+        letter-spacing: 0.04em;
+      }
+      .bb-item svg {
+        opacity: 0.5;
+      }
+
+      /* ─── CATEGORIES ──────────────────────────── */
+      .cat-section {
+        padding: 9rem 6% 8rem;
+        background: var(--bg2);
+        position: relative;
+      }
+      .sec-head {
+        text-align: center;
+        margin-bottom: 5rem;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .sec-head.left {
+        text-align: left;
+        margin-left: 0;
+      }
+      .sec-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.4rem;
+      }
+      .sec-tag::before,
+      .sec-tag::after {
+        content: "✦";
+        font-size: 0.5rem;
+        opacity: 0.7;
+      }
+      .sec-head.left .sec-tag::after {
+        display: none;
+      }
+      .sec-h2 {
+        font-family: "Spectral", serif;
+        font-size: clamp(2.2rem, 4.2vw, 4rem);
+        font-weight: 700;
+        line-height: 1.06;
+        color: var(--cream);
+        letter-spacing: -0.02em;
+      }
+      .sec-h2 i {
+        font-family: "Cormorant", serif;
+        font-style: italic;
+        font-weight: 500;
+        color: var(--gold);
+      }
+      .sec-sub {
+        font-size: 0.95rem;
+        color: var(--muted);
+        font-weight: 300;
+        margin-top: 1.2rem;
+        line-height: 1.75;
+        max-width: 580px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* category grid */
+      .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto auto;
+        gap: 4px;
+        max-width: 1320px;
+        margin: 0 auto;
+      }
+      .cat-item--tall {
+        grid-row: span 2;
+      }
+      .cat-item--wide {
+        grid-column: span 2;
+      }
+      .cat-item {
+        position: relative;
+        overflow: hidden;
+        background: var(--panel);
+        cursor: pointer;
+        min-height: 300px;
+      }
+      .cat-item img {
+        height: 100%;
+        min-height: 300px;
+        transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        filter: brightness(0.78) saturate(1.08);
+      }
+      .cat-item:hover img {
+        transform: scale(1.07);
+        filter: brightness(0.88) saturate(1.15);
+      }
+      .cat-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          180deg,
+          rgba(12, 8, 7, 0) 30%,
+          rgba(8, 5, 4, 0.92) 100%
+        );
+        pointer-events: none;
+      }
+      .cat-body {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2rem 1.8rem;
+        z-index: 2;
+      }
+      .cat-label {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        display: block;
+        margin-bottom: 0.55rem;
+      }
+      .cat-name {
+        font-family: "Spectral", serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .cat-item--wide .cat-name,
+      .cat-item--tall .cat-name {
+        font-size: 2.2rem;
+      }
+      .cat-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(200, 146, 42, 0.4);
+        border-radius: 50%;
+        margin-top: 0.9rem;
+        color: var(--gold);
+        font-size: 1rem;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition:
+          opacity 0.35s,
+          transform 0.35s,
+          background 0.25s;
+      }
+      .cat-item:hover .cat-arrow {
+        opacity: 1;
+        transform: none;
+      }
+      .cat-arrow:hover {
+        background: var(--gold);
+        color: var(--ink);
+      }
+
+      /* color overlays */
+      .cat-item:nth-child(1)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(122, 22, 32, 0.18),
+          transparent
+        );
+        z-index: 1;
+        pointer-events: none;
+      }
+      .cat-item:nth-child(5)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(200, 146, 42, 0.12),
+          transparent
+        );
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* ─── MARQUEE BREAK ──────────────────────── */
+      .break-marquee {
+        padding: 3.2rem 0;
+        overflow: hidden;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+        position: relative;
+      }
+      .break-marquee::before,
+      .break-marquee::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 120px;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .break-marquee::before {
+        left: 0;
+        background: linear-gradient(90deg, var(--bg), transparent);
+      }
+      .break-marquee::after {
+        right: 0;
+        background: linear-gradient(-90deg, var(--bg), transparent);
+      }
+      .bm-inner {
+        display: inline-flex;
+        animation: ticker 24s linear infinite;
+        align-items: center;
+      }
+      .bm-word {
+        font-family: "Spectral", serif;
+        font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+        font-weight: 700;
+        font-style: italic;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(200, 146, 42, 0.32);
+        white-space: nowrap;
+        padding: 0 1.6rem;
+        letter-spacing: -0.01em;
+      }
+      .bm-word.fill {
+        color: var(--gold);
+        -webkit-text-stroke: 0;
+      }
+      .bm-sep {
+        font-family: "Spectral", serif;
+        font-size: 1.4rem;
+        color: var(--gold);
+        padding: 0 0.8rem;
+        opacity: 0.6;
+      }
+
+      /* ─── HOW IT WORKS ────────────────────────── */
+      .how-section {
+        padding: 9rem 6%;
+        background: var(--bg);
+        position: relative;
+      }
+      .how-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 7rem;
+        align-items: center;
+      }
+      .how-img-wrap {
+        position: relative;
+      }
+      .how-img-main {
+        filter: brightness(0.92) sepia(6%);
+        box-shadow: 36px 36px 90px rgba(0, 0, 0, 0.55);
+        aspect-ratio: 4/5;
+      }
+      .how-img-accent {
+        position: absolute;
+        top: -22px;
+        right: -22px;
+        width: 55%;
+        aspect-ratio: 1;
+        border: 1px solid rgba(200, 146, 42, 0.22);
+        z-index: -1;
+      }
+      .how-img-accent2 {
+        position: absolute;
+        bottom: 30%;
+        left: -30px;
+        width: 60px;
+        height: 60px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Spectral", serif;
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: var(--bg);
+        text-align: center;
+        line-height: 1.2;
+      }
+      .how-badge {
+        position: absolute;
+        bottom: -2.2rem;
+        left: -2.2rem;
+        background: var(--maroon);
+        padding: 1.5rem 1.9rem;
+        border-radius: 1px;
+        border: 1px solid rgba(0, 0, 0, 0.3);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+      }
+      .how-badge-n {
+        font-family: "Spectral", serif;
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .how-badge-l {
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 0.3rem;
+      }
+
+      .steps {
+        margin-top: 3.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .step {
+        display: flex;
+        gap: 2rem;
+        padding: 2.1rem 0;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        transition: padding 0.3s;
+      }
+      .step:last-child {
+        border-bottom: none;
+      }
+      .step:hover {
+        padding-left: 0.5rem;
+      }
+      .step-n {
+        font-family: "Spectral", serif;
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: rgba(200, 146, 42, 0.16);
+        line-height: 1;
+        min-width: 60px;
+        transition: color 0.3s;
+        font-feature-settings: "lnum";
+      }
+      .step:hover .step-n {
+        color: var(--gold);
+      }
+      .step-title {
+        font-family: "Spectral", serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--cream);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.01em;
+      }
+      .step-desc {
+        font-size: 0.9rem;
+        color: var(--muted);
+        font-weight: 300;
+        line-height: 1.8;
+      }
+
+      /* ─── INSTAGRAM FEED ──────────────────────── */
+      .ig-section {
+        padding: 9rem 0 0;
+        background: var(--bg2);
+        overflow: hidden;
+        position: relative;
+      }
+      .ig-head {
+        padding: 0 6% 4rem;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .ig-handle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-top: 1.5rem;
+        padding: 0.55rem 1.3rem;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--cream);
+        transition: all 0.25s;
+      }
+      .ig-handle:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: rgba(200, 146, 42, 0.06);
+      }
+      .ig-handle svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .ig-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 4px;
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+      .ig-item {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 1;
+        background: var(--panel);
+        cursor: pointer;
+      }
+      .ig-item img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        transition:
+          transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+          filter 0.4s;
+        filter: brightness(0.88) saturate(1.12);
+      }
+      .ig-item:hover img {
+        transform: scale(1.08);
+        filter: brightness(1) saturate(1.18);
+      }
+      .ig-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(
+          180deg,
+          rgba(12, 8, 7, 0) 50%,
+          rgba(12, 8, 7, 0.85) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1rem 1.1rem;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .ig-item:hover .ig-overlay {
+        opacity: 1;
+      }
+      .ig-meta {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.7rem;
+        color: #fff;
+        font-weight: 500;
+      }
+      .ig-meta svg {
+        width: 13px;
+        height: 13px;
+        fill: #fff;
+        margin-right: 4px;
+      }
+      .ig-meta span {
+        display: inline-flex;
+        align-items: center;
+      }
+      .ig-tag {
+        position: absolute;
+        top: 0.7rem;
+        left: 0.7rem;
+        z-index: 3;
+        font-size: 0.55rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #fff;
+        background: rgba(12, 8, 7, 0.7);
+        backdrop-filter: blur(8px);
+        padding: 0.3rem 0.55rem;
+        border-radius: 1px;
+      }
+
+      .ig-cta {
+        padding: 4rem 6% 5rem;
+        text-align: center;
+      }
+      .ig-cta-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: var(--gold);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding-bottom: 0.4rem;
+        border-bottom: 1px solid var(--gold);
+        transition: gap 0.25s;
+      }
+      .ig-cta-link:hover {
+        gap: 1.1rem;
+      }
+
+      /* ─── REVIEWS ─────────────────────────────── */
+      .reviews-section {
+        padding: 9rem 6%;
+        background: var(--bg);
+      }
+      .reviews-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+      }
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        margin-top: 5rem;
+        border: 1px solid var(--line);
+        background: var(--line);
+      }
+      .rev-card {
+        background: var(--panel);
+        padding: 3rem 2.4rem;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.3s;
+      }
+      .rev-card:hover {
+        background: var(--panel2);
+      }
+      .rev-mark {
+        font-family: "Spectral", serif;
+        font-size: 8rem;
+        font-weight: 800;
+        color: rgba(200, 146, 42, 0.06);
+        position: absolute;
+        top: -22px;
+        left: 18px;
+        line-height: 1;
+      }
+      .rev-stars {
+        display: flex;
+        gap: 3px;
+        margin-bottom: 1.6rem;
+        position: relative;
+        z-index: 2;
+      }
+      .rev-star {
+        color: var(--gold);
+        font-size: 0.92rem;
+      }
+      .rev-text {
+        font-family: "Spectral", serif;
+        font-size: 1rem;
+        line-height: 1.85;
+        color: rgba(237, 224, 204, 0.82);
+        margin-bottom: 2rem;
+        font-weight: 400;
+        font-style: italic;
+        position: relative;
+        z-index: 2;
+      }
+      .rev-author {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        position: relative;
+        z-index: 2;
+        padding-top: 1.2rem;
+        border-top: 1px solid var(--line);
+      }
+      .rev-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--gold), var(--maroon));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Spectral", serif;
+        font-weight: 700;
+        color: #fff;
+        font-size: 0.95rem;
+        flex-shrink: 0;
+      }
+      .rev-name {
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--cream);
+      }
+      .rev-role {
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-top: 0.15rem;
+      }
+
+      .rev-rating-bar {
+        grid-column: span 3;
+        background: var(--maroon);
+        padding: 3rem 2.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .rev-rating-bar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at 80% 50%,
+          rgba(200, 146, 42, 0.18) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .rrb-left,
+      .rrb-right,
+      .rev-rating-bar .btn-gold {
+        position: relative;
+        z-index: 2;
+      }
+      .rrb-big {
+        font-family: "Spectral", serif;
+        font-size: 5.2rem;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .rrb-sub {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.65);
+        margin-top: 0.5rem;
+      }
+      .rrb-right {
+        font-family: "Spectral", serif;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.78);
+        font-weight: 400;
+        font-style: italic;
+        max-width: 340px;
+        line-height: 1.7;
+      }
+
+      /* ─── INFO STRIP ──────────────────────────── */
+      .info-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+        background: var(--bg2);
+      }
+      .info-item {
+        padding: 3.6rem 5%;
+        border-right: 1px solid var(--line);
+        display: flex;
+        gap: 1.5rem;
+        align-items: flex-start;
+        transition: background 0.3s;
+      }
+      .info-item:last-child {
+        border-right: none;
+      }
+      .info-item:hover {
+        background: var(--panel);
+      }
+      .info-icon {
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition:
+          border-color 0.3s,
+          background 0.3s;
+      }
+      .info-item:hover .info-icon {
+        border-color: var(--gold);
+        background: rgba(200, 146, 42, 0.05);
+      }
+      .info-icon svg {
+        opacity: 0.8;
+      }
+      .info-label {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.6rem;
+      }
+      .info-val {
+        font-family: "Spectral", serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--cream);
+        line-height: 1.5;
+      }
+      .info-sub {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 0.3rem;
+        font-weight: 300;
+      }
+
+      /* ─── CTA SECTION ─────────────────────────── */
+      .cta-section {
+        min-height: 65vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 9rem 6%;
+        position: relative;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .cta-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 80% 60% at 50% 100%,
+          rgba(122, 22, 32, 0.4) 0%,
+          transparent 70%
+        );
+      }
+      .cta-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 700px;
+        height: 340px;
+        background: radial-gradient(
+          ellipse,
+          rgba(200, 146, 42, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .cta-pattern {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          rgba(200, 146, 42, 0.06) 1px,
+          transparent 0
+        );
+        background-size: 32px 32px;
+        mask-image: radial-gradient(
+          ellipse 70% 50% at 50% 50%,
+          #000,
+          transparent
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 70% 50% at 50% 50%,
+          #000,
+          transparent
+        );
+        pointer-events: none;
+      }
+      .cta-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+      }
+      .cta-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--gold);
+        border: 1px solid rgba(200, 146, 42, 0.3);
+        padding: 0.55rem 1.5rem;
+        border-radius: 99px;
+        margin-bottom: 2.5rem;
+        background: rgba(200, 146, 42, 0.04);
+        backdrop-filter: blur(8px);
+      }
+      .cta-kicker::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        background: var(--gold);
+        border-radius: 50%;
+      }
+      .cta-h2 {
+        font-family: "Spectral", serif;
+        font-size: clamp(3rem, 6.5vw, 6.4rem);
+        font-weight: 800;
+        line-height: 1.02;
+        color: var(--cream);
+        letter-spacing: -0.03em;
+      }
+      .cta-h2 span {
+        font-family: "Cormorant", serif;
+        color: var(--gold);
+        font-style: italic;
+        font-weight: 500;
+      }
+      .cta-sub {
+        font-size: 1.05rem;
+        color: var(--muted);
+        font-weight: 300;
+        margin: 1.8rem 0 3rem;
+        line-height: 1.75;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn-wa {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        background: #25d366;
+        color: #fff;
+        padding: 1rem 2.4rem;
+        border-radius: 1px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transition: all 0.25s;
+      }
+      .btn-wa:hover {
+        background: #1dba58;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px rgba(37, 211, 102, 0.28);
+      }
+
+      /* ─── FOOTER ──────────────────────────────── */
+      footer {
+        background: var(--bg2);
+        border-top: 1px solid var(--line);
+        padding: 5rem 6% 2.5rem;
+      }
+      .foot-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.2fr 2fr;
+        gap: 5rem;
+        align-items: flex-start;
+      }
+      .foot-logo {
+        font-family: "Spectral", serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        letter-spacing: 0.28em;
+        color: var(--gold);
+        text-transform: uppercase;
+      }
+      .foot-tagline {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 0.5rem;
+      }
+      .foot-blurb {
+        font-size: 0.92rem;
+        color: var(--muted);
+        line-height: 1.8;
+        font-weight: 300;
+        margin-top: 1.5rem;
+        max-width: 340px;
+      }
+      .foot-social {
+        display: flex;
+        gap: 0.7rem;
+        margin-top: 2rem;
+      }
+      .foot-social a {
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        transition: all 0.25s;
+      }
+      .foot-social a:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: rgba(200, 146, 42, 0.05);
+      }
+      .foot-social svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .foot-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.6rem 2rem;
+      }
+      .foot-link-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .fli-label {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .fli-val {
+        font-family: "Spectral", serif;
+        font-size: 0.95rem;
+        color: rgba(237, 224, 204, 0.85);
+        font-weight: 500;
+        line-height: 1.5;
+      }
+      .fli-val a {
+        transition: color 0.2s;
+      }
+      .fli-val a:hover {
+        color: var(--gold);
+      }
+      .foot-copy {
+        margin-top: 4rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.68rem;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      .foot-copy a {
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .foot-copy a:hover {
+        color: var(--gold);
+      }
+
+      /* ─── FAB ─────────────────────────────────── */
+      .fab {
+        position: fixed;
+        bottom: 1.6rem;
+        right: 1.6rem;
+        z-index: 200;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #25d366;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 28px rgba(37, 211, 102, 0.35);
+        transition: transform 0.25s;
+      }
+      .fab:hover {
+        transform: scale(1.1);
+      }
+      .fab-ring {
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(37, 211, 102, 0.45);
+        animation: ring 2.6s ease-out infinite;
+      }
+      @keyframes ring {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        70% {
+          transform: scale(1.45);
+          opacity: 0;
+        }
+      }
+
+      /* ─── REVEAL ANIMATIONS ──────────────────── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.85s ease,
+          transform 0.85s ease;
+      }
+      .reveal.on {
+        opacity: 1;
+        transform: none;
+      }
+      .reveal.delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal.delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal.delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      /* ─── RESPONSIVE ──────────────────────────── */
+      @media (max-width: 1100px) {
+        .ig-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      @media (max-width: 960px) {
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+        .hero-l {
+          padding: 5rem 8% 6rem;
+          order: 2;
+        }
+        .hero-r {
+          order: 1;
+          height: 60vh;
+          min-height: 480px;
+        }
+        .hero-letter {
+          font-size: 40vmin;
+        }
+        .cat-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .cat-item--tall,
+        .cat-item--wide {
+          grid-column: span 1;
+          grid-row: span 1;
+        }
+        .cat-item--wide .cat-name,
+        .cat-item--tall .cat-name {
+          font-size: 1.6rem;
+        }
+        .how-inner {
+          grid-template-columns: 1fr;
+          gap: 5rem;
+        }
+        .how-img-wrap {
+          max-width: 480px;
+        }
+        .reviews-grid {
+          grid-template-columns: 1fr;
+        }
+        .rev-rating-bar {
+          grid-column: span 1;
+        }
+        .ig-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .info-strip {
+          grid-template-columns: 1fr;
+        }
+        .info-item {
+          border-right: none;
+          border-bottom: 1px solid var(--line);
+        }
+        .foot-inner {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .foot-links {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        nav .nav-links {
+          display: none;
+        }
+        .brand-band-inner {
+          justify-content: center;
+        }
+        .bb-items {
+          justify-content: center;
+        }
+      }
+      @media (max-width: 560px) {
+        .ig-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .hero-stats {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1.5rem;
+        }
+        .hero-h1 {
+          font-size: 2.6rem;
+        }
+        .hero-tag-card {
+          left: 1.5rem;
+          bottom: 1.5rem;
+          padding: 1rem 1.2rem;
+        }
+        .how-badge {
+          left: auto;
+          right: 1rem;
+          bottom: -1.6rem;
+          padding: 1.1rem 1.4rem;
+        }
+        .how-badge-n {
+          font-size: 2.2rem;
+        }
+        .foot-links {
+          grid-template-columns: 1fr;
+        }
+        .foot-copy {
+          justify-content: center;
+          text-align: center;
+        }
+        .rev-rating-bar {
+          flex-direction: column;
+          text-align: center;
+        }
+        .rrb-big {
+          font-size: 4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══════════ NAV ═══════════ -->
+    <nav id="nav">
+      <div class="nav-in">
+        <a href="#" class="logo">Alora</a>
+        <ul class="nav-links">
+          <li><a href="#catalog">Collection</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#feed">Instagram</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Visit</a></li>
+        </ul>
+        <a
+          href="https://wa.me/919648883909"
+          target="_blank"
+          rel="noopener"
+          class="nav-btn"
+          >Book Now</a
+        >
+      </div>
+    </nav>
+
+    <!-- ═══════════ TICKER ═══════════ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-inner">
+        <span class="ticker-text"
+          >Buyless <span class="ticker-dot">✦</span> Rentmore</span
+        >
+        <span class="ticker-text"
+          >Lehenga <span class="ticker-dot">✦</span> Saree
+          <span class="ticker-dot">✦</span> Sherwani
+          <span class="ticker-dot">✦</span> Gown</span
+        >
+        <span class="ticker-text">Varanasi · Kashi · Banaras</span>
+        <span class="ticker-text">Mon — Sat &nbsp; 11AM — 7PM</span>
+        <span class="ticker-text"
+          >Buyless <span class="ticker-dot">✦</span> Rentmore</span
+        >
+        <span class="ticker-text"
+          >Lehenga <span class="ticker-dot">✦</span> Saree
+          <span class="ticker-dot">✦</span> Sherwani
+          <span class="ticker-dot">✦</span> Gown</span
+        >
+        <span class="ticker-text">Varanasi · Kashi · Banaras</span>
+        <span class="ticker-text">Mon — Sat &nbsp; 11AM — 7PM</span>
+      </div>
+    </div>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="hero">
+      <div class="hero-l reveal">
+        <span class="hero-sub-tag">Indian Wear on Rent · Varanasi</span>
+        <h1 class="hero-h1">
+          Look like<br />
+          <span class="italic">royalty.</span><br />
+          Pay like you<br />rented it.
+        </h1>
+        <div class="hero-rule"></div>
+        <p class="hero-p">
+          Varanasi's most-loved ethnic wear boutique. Premium lehengas, sarees,
+          sherwanis &amp; more — perfectly fitted, freshly dry-cleaned, at a
+          fraction of the price.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-gold"
+            >View Collection
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+              <path
+                d="M1 5h12m0 0L9 1m4 4L9 9"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="square"
+              />
+            </svg>
+          </a>
+          <a href="tel:+919648883909" class="btn-outline">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 5.91 5.91l.72-.72a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            96488 83909
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hstat-n">4.8<span>★</span></div>
+            <div class="hstat-l">JustDial</div>
+          </div>
+          <div>
+            <div class="hstat-n">237<span>+</span></div>
+            <div class="hstat-l">IG Posts</div>
+          </div>
+          <div>
+            <div class="hstat-n">1.2K<span>+</span></div>
+            <div class="hstat-l">Followers</div>
+          </div>
+          <div>
+            <div class="hstat-n">3<span>yrs</span></div>
+            <div class="hstat-l">In Varanasi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-r">
+        <div class="hero-corner">
+          <span class="hero-corner-line"></span>
+          <span>EST. 2022</span>
+        </div>
+        <div class="hero-r-img">
+          <img
+            src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1200&auto=format&fit=crop"
+            alt="Bridal lehenga in deep red with gold zardozi work"
+          />
+        </div>
+        <div class="hero-letter">A</div>
+        <div class="hero-tag-card">
+          <div class="htc-top">Now booking</div>
+          <div class="htc-bot">Bridal &amp; Festive Collection · 2025</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ BRAND BAND ═══════════ -->
+    <div class="brand-band">
+      <div class="brand-band-inner">
+        <div class="bb-label">Trusted across Varanasi</div>
+        <div class="bb-items">
+          <div class="bb-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--gold)">
+              <path
+                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+              />
+            </svg>
+            4.8 · JustDial
+          </div>
+          <div class="bb-item">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="var(--gold)"
+              stroke-width="1.5"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="var(--gold)" />
+            </svg>
+            @alora_rentalstore
+          </div>
+          <div class="bb-item">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="var(--gold)"
+              stroke-width="1.5"
+            >
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Ravindrapuri, Varanasi
+          </div>
+          <div class="bb-item">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="var(--gold)"
+              stroke-width="1.5"
+            >
+              <path
+                d="M20 7h-3V5a3 3 0 0 0-6 0v2H8a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"
+              />
+            </svg>
+            160+ Outfits
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ CATEGORIES ═══════════ -->
+    <section class="cat-section" id="catalog">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Full Collection</div>
+        <h2 class="sec-h2">
+          Everything for your<br /><i>most special occasions.</i>
+        </h2>
+        <p class="sec-sub">
+          From a bride's grand wedding lehenga to a guest's perfectly-cut
+          chaniya choli — every category, fitted to you, ready in 24 hours.
+        </p>
+      </div>
+
+      <div class="cat-grid reveal">
+        <div class="cat-item cat-item--tall">
+          <img
+            src="https://images.unsplash.com/photo-1583391733981-8498408ee4b6?q=80&w=900&auto=format&fit=crop"
+            alt="Bridal lehenga"
+          />
+          <div class="cat-body">
+            <span class="cat-label">Bridal · Party</span>
+            <div class="cat-name">Lehenga</div>
+            <div class="cat-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="cat-item">
+          <img
+            src="https://images.unsplash.com/photo-1617822488736-f4a1c47a8e58?q=80&w=700&auto=format&fit=crop"
+            alt="Banarasi silk saree"
+          />
+          <div class="cat-body">
+            <span class="cat-label">Classic · Banarasi</span>
+            <div class="cat-name">Sarees</div>
+            <div class="cat-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="cat-item">
+          <img
+            src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=700&auto=format&fit=crop"
+            alt="Reception gown"
+          />
+          <div class="cat-body">
+            <span class="cat-label">Reception · Indo-Western</span>
+            <div class="cat-name">Gowns</div>
+            <div class="cat-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="cat-item cat-item--tall">
+          <img
+            src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?q=80&w=900&auto=format&fit=crop"
+            alt="Sherwani"
+          />
+          <div class="cat-body">
+            <span class="cat-label">Men's · Wedding</span>
+            <div class="cat-name">Sherwani</div>
+            <div class="cat-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="cat-item cat-item--wide">
+          <img
+            src="https://images.unsplash.com/photo-1609921212029-bb5a28e60960?q=80&w=1200&auto=format&fit=crop"
+            alt="Chaniya choli"
+          />
+          <div class="cat-body">
+            <span class="cat-label">Sangeet · Garba · Festival</span>
+            <div class="cat-name">Chaniya Choli</div>
+            <div class="cat-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="cat-item">
+          <img
+            src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?q=80&w=700&auto=format&fit=crop"
+            alt="Bridal jewellery"
+          />
+          <div class="cat-body">
+            <span class="cat-label">Bridal · Temple</span>
+            <div class="cat-name">Jewellery</div>
+            <div class="cat-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="cat-item">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=700&auto=format&fit=crop"
+            alt="Western evening wear"
+          />
+          <div class="cat-body">
+            <span class="cat-label">Cocktail · Party</span>
+            <div class="cat-name">Western</div>
+            <div class="cat-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="cat-item cat-item--wide">
+          <img
+            src="https://images.unsplash.com/photo-1589810635657-232948472d98?q=80&w=1200&auto=format&fit=crop"
+            alt="Bangles and accessories"
+          />
+          <div class="cat-body">
+            <span class="cat-label">Bangles · Clutches · Heels</span>
+            <div class="cat-name">Chudi &amp; Accessories</div>
+            <div class="cat-arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ MARQUEE BREAK ═══════════ -->
+    <div class="break-marquee" aria-hidden="true">
+      <div class="bm-inner">
+        <span class="bm-word fill">Buyless</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word">Rentmore</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word fill">Look Stunning</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word">Save More</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word fill">Varanasi</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word">Alora</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word fill">Buyless</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word">Rentmore</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word fill">Look Stunning</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word">Save More</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word fill">Varanasi</span>
+        <span class="bm-sep">✦</span>
+        <span class="bm-word">Alora</span>
+      </div>
+    </div>
+
+    <!-- ═══════════ HOW IT WORKS ═══════════ -->
+    <section class="how-section" id="process">
+      <div class="how-inner">
+        <div class="how-img-wrap reveal">
+          <img
+            class="how-img-main"
+            src="https://images.unsplash.com/photo-1583391733959-f18305f6bfcc?q=80&w=900&auto=format&fit=crop"
+            alt="Bride trying lehenga at boutique"
+          />
+          <div class="how-img-accent"></div>
+          <div class="how-img-accent2">EST<br />2022</div>
+          <div class="how-badge">
+            <div class="how-badge-n">3</div>
+            <div class="how-badge-l">Easy Steps</div>
+          </div>
+        </div>
+        <div class="reveal delay-1">
+          <div class="sec-tag">The Process</div>
+          <h2 class="sec-h2" style="text-align: left">
+            Renting made<br /><i>beautifully simple.</i>
+          </h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-n">01</div>
+              <div>
+                <div class="step-title">Walk into Alora</div>
+                <div class="step-desc">
+                  Visit our store at Ravindrapuri, Varanasi (Mon–Sat, 11AM–7PM).
+                  Browse 160+ outfits across all categories — no appointment
+                  needed.
+                </div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">02</div>
+              <div>
+                <div class="step-title">Try On &amp; Perfect the Fit</div>
+                <div class="step-desc">
+                  Pick what you love. Our in-house tailors adjust the fit to
+                  your exact measurements — ready for pickup within 24 hours.
+                </div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">03</div>
+              <div>
+                <div class="step-title">Wear It. Return It.</div>
+                <div class="step-desc">
+                  Look absolutely stunning. Return the outfit unwashed — we take
+                  care of premium dry-cleaning every single time.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ INSTAGRAM FEED ═══════════ -->
+    <section class="ig-section" id="feed">
+      <div class="ig-head reveal">
+        <div class="sec-tag">As Seen on Instagram</div>
+        <h2 class="sec-h2">Real clients.<br /><i>Real elegance.</i></h2>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-handle"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" />
+          </svg>
+          @alora_rentalstore
+        </a>
+      </div>
+
+      <div class="ig-grid reveal">
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Bridal</span>
+          <img
+            src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=600&auto=format&fit=crop"
+            alt="Bride in red lehenga"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >184</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >22</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Lehenga</span>
+          <img
+            src="https://images.unsplash.com/photo-1583391733981-8498408ee4b6?q=80&w=600&auto=format&fit=crop"
+            alt="Bridal lehenga"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >156</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >18</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Reel</span>
+          <img
+            src="https://images.unsplash.com/photo-1617822488736-f4a1c47a8e58?q=80&w=600&auto=format&fit=crop&crop=faces"
+            alt="Banarasi saree drape"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >312</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >41</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Sherwani</span>
+          <img
+            src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?q=80&w=600&auto=format&fit=crop"
+            alt="Groom in cream sherwani"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >198</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >26</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Sangeet</span>
+          <img
+            src="https://images.unsplash.com/photo-1609921212029-bb5a28e60960?q=80&w=600&auto=format&fit=crop"
+            alt="Chaniya choli"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >241</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >33</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Jewellery</span>
+          <img
+            src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?q=80&w=600&auto=format&fit=crop"
+            alt="Bridal jewellery"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >167</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >14</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Reception</span>
+          <img
+            src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=600&auto=format&fit=crop"
+            alt="Reception gown"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >203</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >29</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Western</span>
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop"
+            alt="Cocktail wear"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >134</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >11</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Festive</span>
+          <img
+            src="https://images.unsplash.com/photo-1589810635657-232948472d98?q=80&w=600&auto=format&fit=crop"
+            alt="Festive outfit"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >176</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >20</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">Saree</span>
+          <img
+            src="https://images.unsplash.com/photo-1583391733981-8498408ee4b6?q=80&w=600&auto=format&fit=crop&crop=top"
+            alt="Silk saree"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >221</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >32</span
+              >
+            </div>
+          </div>
+        </a>
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-item"
+        >
+          <span class="ig-tag">BTS</span>
+          <img
+            src="https://images.unsplash.com/photo-1583391733959-f18305f6bfcc?q=80&w=600&auto=format&fit=crop"
+            alt="Behind the scenes"
+          />
+          <div class="ig-overlay">
+            <div class="ig-meta">
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  /></svg
+                >112</span
+              >
+              <span
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+                >9</span
+              >
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="ig-cta">
+        <a
+          href="https://instagram.com/alora_rentalstore"
+          target="_blank"
+          rel="noopener"
+          class="ig-cta-link"
+        >
+          Follow @alora_rentalstore on Instagram
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+            <path
+              d="M1 5h12m0 0L9 1m4 4L9 9"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="square"
+            />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══════════ REVIEWS ═══════════ -->
+    <section class="reviews-section" id="reviews">
+      <div class="reviews-inner">
+        <div class="reveal" style="text-align: center">
+          <div class="sec-tag">Customer Stories</div>
+          <h2 class="sec-h2">Varanasi trusts<br /><i>Alora.</i></h2>
+        </div>
+        <div class="reviews-grid reveal">
+          <div class="rev-card">
+            <div class="rev-mark">"</div>
+            <div class="rev-stars">
+              <span class="rev-star">★</span><span class="rev-star">★</span
+              ><span class="rev-star">★</span><span class="rev-star">★</span
+              ><span class="rev-star">★</span>
+            </div>
+            <p class="rev-text">
+              Got my bridal lehenga from Alora. Fitting was flawless — everyone
+              thought I had it custom-made from a designer boutique.
+            </p>
+            <div class="rev-author">
+              <div class="rev-avatar">P</div>
+              <div>
+                <div class="rev-name">Priya Singh</div>
+                <div class="rev-role">Bride · Varanasi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rev-card">
+            <div class="rev-mark">"</div>
+            <div class="rev-stars">
+              <span class="rev-star">★</span><span class="rev-star">★</span
+              ><span class="rev-star">★</span><span class="rev-star">★</span
+              ><span class="rev-star">★</span>
+            </div>
+            <p class="rev-text">
+              Best sherwani collection in the Lanka area. Customised to perfect
+              fit in just a few hours. Will definitely come back for the
+              reception.
+            </p>
+            <div class="rev-author">
+              <div class="rev-avatar">R</div>
+              <div>
+                <div class="rev-name">Rahul Mishra</div>
+                <div class="rev-role">Groom · Varanasi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rev-card">
+            <div class="rev-mark">"</div>
+            <div class="rev-stars">
+              <span class="rev-star">★</span><span class="rev-star">★</span
+              ><span class="rev-star">★</span><span class="rev-star">★</span
+              ><span class="rev-star">★</span>
+            </div>
+            <p class="rev-text">
+              Hygienic, well-maintained outfits and genuinely helpful staff.
+              They understood exactly what suited my skin tone for the occasion.
+            </p>
+            <div class="rev-author">
+              <div class="rev-avatar">A</div>
+              <div>
+                <div class="rev-name">Anjali Tiwari</div>
+                <div class="rev-role">Wedding Guest</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rev-rating-bar">
+            <div class="rrb-left">
+              <div class="rrb-big">4.8★</div>
+              <div class="rrb-sub">56 Verified Reviews · JustDial</div>
+            </div>
+            <div class="rrb-right">
+              "Consistently rated as one of the top ethnic wear rental boutiques
+              in Varanasi. Trusted by brides, grooms, and families since 2022."
+            </div>
+            <a
+              href="https://wa.me/919648883909"
+              target="_blank"
+              rel="noopener"
+              class="btn-gold"
+            >
+              Book Your Visit
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                <path
+                  d="M1 5h12m0 0L9 1m4 4L9 9"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="square"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ INFO STRIP ═══════════ -->
+    <div class="info-strip" id="contact">
+      <div class="info-item">
+        <div class="info-icon">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--gold)"
+            stroke-width="1.5"
+          >
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-val">B68 Lane No.13<br />Ravindrapuri, Varanasi</div>
+          <div class="info-sub">Near Benaras Sweet House · 221005</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--gold)"
+            stroke-width="1.5"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 5.91 5.91l.72-.72a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+        </div>
+        <div>
+          <div class="info-label">Contact</div>
+          <div class="info-val">
+            <a href="tel:+919648852080">+91 96488 52080</a><br />
+            <a href="tel:+919648883909">+91 96488 83909</a>
+          </div>
+          <div class="info-sub">WhatsApp &amp; Calls welcome</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--gold)"
+            stroke-width="1.5"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+        <div>
+          <div class="info-label">Hours</div>
+          <div class="info-val">Monday – Saturday<br />11:00 AM – 7:00 PM</div>
+          <div class="info-sub">Closed on Sundays</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ CTA ═══════════ -->
+    <section class="cta-section">
+      <div class="cta-bg"></div>
+      <div class="cta-pattern"></div>
+      <div class="cta-glow"></div>
+      <div class="cta-inner reveal">
+        <div class="cta-kicker">Start Renting Today</div>
+        <h2 class="cta-h2">Buyless.<br /><span>Rentmore.</span></h2>
+        <p class="cta-sub">
+          Drop by the store or send us a WhatsApp.<br />Your dream outfit is
+          waiting.
+        </p>
+        <div class="cta-btns">
+          <a
+            href="https://wa.me/919648883909"
+            target="_blank"
+            rel="noopener"
+            class="btn-wa"
+          >
+            <svg viewBox="0 0 24 24" width="18" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"
+              />
+            </svg>
+            Chat on WhatsApp
+          </a>
+          <a href="tel:+919648852080" class="btn-gold">
+            Call the Store
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+              <path
+                d="M1 5h12m0 0L9 1m4 4L9 9"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="square"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+      <div class="foot-inner">
+        <div>
+          <div class="foot-logo">Alora</div>
+          <div class="foot-tagline">Indian Wear on Rent · Varanasi</div>
+          <p class="foot-blurb">
+            Premium ethnic wear, perfectly fitted and freshly dry-cleaned.
+            Buyless. Rentmore.
+          </p>
+          <div class="foot-social">
+            <a
+              href="https://instagram.com/alora_rentalstore"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/919648883909"
+              target="_blank"
+              rel="noopener"
+              aria-label="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"
+                />
+              </svg>
+            </a>
+            <a href="tel:+919648883909" aria-label="Call">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 5.91 5.91l.72-.72a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="foot-links">
+          <div class="foot-link-item">
+            <span class="fli-label">Address</span>
+            <span class="fli-val"
+              >B68 Lane No.13<br />Ravindrapuri, Varanasi<br />221005</span
+            >
+          </div>
+          <div class="foot-link-item">
+            <span class="fli-label">Phone</span>
+            <span class="fli-val">
+              <a href="tel:+919648852080">9648852080</a><br />
+              <a href="tel:+919648883909">9648883909</a>
+            </span>
+          </div>
+          <div class="foot-link-item">
+            <span class="fli-label">Hours</span>
+            <span class="fli-val"
+              >Monday – Saturday<br />11:00 AM – 7:00 PM<br />Closed
+              Sundays</span
+            >
+          </div>
+          <div class="foot-link-item">
+            <span class="fli-label">Instagram</span>
+            <span class="fli-val"
+              ><a
+                href="https://instagram.com/alora_rentalstore"
+                target="_blank"
+                rel="noopener"
+                >@alora_rentalstore</a
+              ><br />1.2K followers · 237 posts</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="foot-copy">
+        <span
+          >© 2025 Alora Rental Store, Varanasi. All outfits are rental
+          only.</span
+        >
+        <span>Paid collaborations via DM · Buyless. Rentmore.</span>
+      </div>
+    </footer>
+
+    <!-- ═══════════ FAB ═══════════ -->
+    <a
+      href="https://wa.me/919648883909"
+      target="_blank"
+      rel="noopener"
+      class="fab"
+      aria-label="Chat on WhatsApp"
+    >
+      <div class="fab-ring"></div>
+      <svg viewBox="0 0 24 24" width="26" fill="white">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"
+        />
+      </svg>
+    </a>
+
+    <script>
+      // image fallback — gold-on-dark SVG placeholder if any image 404s
+      const PLACEHOLDER =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B110E"/>
+      <stop offset="100%" stop-color="#0C0807"/>
+    </linearGradient>
+    <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#C8922A" fill-opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="750" fill="url(#g)"/>
+  <rect width="600" height="750" fill="url(#p)"/>
+  <g transform="translate(300 360)" text-anchor="middle" font-family="Spectral, Georgia, serif">
+    <text y="0" font-size="92" font-weight="800" fill="#C8922A" letter-spacing="14">ALORA</text>
+    <text y="40" font-size="14" font-weight="700" fill="#897460" letter-spacing="6">VARANASI · EST 2022</text>
+  </g>
+  <circle cx="300" cy="240" r="42" fill="none" stroke="#C8922A" stroke-opacity=".4"/>
+</svg>`,
+        );
+      document.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("error", function handleErr() {
+          if (this.src !== PLACEHOLDER) {
+            this.src = PLACEHOLDER;
+            this.style.objectFit = "cover";
+          }
+        });
+      });
+
+      // reveal on scroll
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((el) => {
+            if (el.isIntersecting) {
+              el.target.classList.add("on");
+              obs.unobserve(el.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+
+      // shrink nav on scroll
+      const nav = document.getElementById("nav");
+      let last = 0;
+      window.addEventListener(
+        "scroll",
+        () => {
+          const y = window.scrollY;
+          nav.classList.toggle("scrolled", y > 60);
+          last = y;
+        },
+        { passive: true },
+      );
+
+      // smooth anchor offsetting
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          if (id.length > 1) {
+            const t = document.querySelector(id);
+            if (t) {
+              e.preventDefault();
+              window.scrollTo({ top: t.offsetTop - 60, behavior: "smooth" });
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
